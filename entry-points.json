@@ -1,0 +1,152 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "66cba4f8-a6a8-43e0-879b-23050e4d0949",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "project_title": {
+                        "title": "Project Title",
+                        "type": "string"
+                    },
+                    "description": {
+                        "title": "Description",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "project_title",
+                    "description"
+                ]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "project_title": {
+                        "title": "Project Title",
+                        "type": "string"
+                    },
+                    "innovation_score": {
+                        "title": "Innovation Score",
+                        "type": "integer"
+                    },
+                    "feasibility_score": {
+                        "title": "Feasibility Score",
+                        "type": "integer"
+                    },
+                    "impact_score": {
+                        "title": "Impact Score",
+                        "type": "integer"
+                    },
+                    "final_score": {
+                        "title": "Final Score",
+                        "type": "integer"
+                    },
+                    "verdict": {
+                        "enum": [
+                            "High Potential",
+                            "Needs Improvement"
+                        ],
+                        "title": "Verdict",
+                        "type": "string"
+                    },
+                    "feedback": {
+                        "title": "Feedback",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "project_title",
+                    "innovation_score",
+                    "feasibility_score",
+                    "impact_score",
+                    "final_score",
+                    "verdict",
+                    "feedback"
+                ]
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "analyze_project",
+                        "name": "analyze_project",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "calculate_score",
+                        "name": "calculate_score",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "high_potential",
+                        "name": "high_potential",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "needs_improvement",
+                        "name": "needs_improvement",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "analyze_project",
+                        "label": null
+                    },
+                    {
+                        "source": "analyze_project",
+                        "target": "calculate_score",
+                        "label": null
+                    },
+                    {
+                        "source": "calculate_score",
+                        "target": "high_potential",
+                        "label": null
+                    },
+                    {
+                        "source": "calculate_score",
+                        "target": "needs_improvement",
+                        "label": null
+                    },
+                    {
+                        "source": "high_potential",
+                        "target": "__end__",
+                        "label": null
+                    },
+                    {
+                        "source": "needs_improvement",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    ]
+}

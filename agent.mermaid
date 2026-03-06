@@ -1,0 +1,13 @@
+flowchart TB
+  __start__(__start__)
+  analyze_project(analyze_project)
+  calculate_score(calculate_score)
+  high_potential(high_potential)
+  needs_improvement(needs_improvement)
+  __end__(__end__)
+  __start__ --> analyze_project
+  analyze_project --> calculate_score
+  calculate_score --> high_potential
+  calculate_score --> needs_improvement
+  high_potential --> __end__
+  needs_improvement --> __end__
